@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>Estadísticas · CaniBiome BioBites</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet"/>
+<script src="config.js"></script>
+<style>
+  :root{
+    --bg:#fcf9f4; --card:#ffffff; --soft:#f6f3ee; --line:#e5e2dd;
+    --ink:#1c1c19; --ink2:#414844; --ink3:#717973;
+    --brand:#1b4332; --brand-soft:#c1ecd4; --accent:#7d5540; --accent-soft:#fec9ae;
+    --bar:#3f6653; --bar-hover:#1b4332;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-size:14px;line-height:1.45}
+  .wrap{max-width:1040px;margin:0 auto;padding:24px 16px 64px}
+  header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}
+  h1{font-size:22px;margin:0;color:var(--brand)}
+  .sub{color:var(--ink3);font-size:12px}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  input,select,button{font:inherit;border-radius:999px;border:1px solid var(--line);padding:8px 14px;background:var(--card);color:var(--ink)}
+  button{background:var(--brand);color:#fff;border-color:var(--brand);cursor:pointer;font-weight:600}
+  button.ghost{background:transparent;color:var(--brand)}
+  .grid{display:grid;gap:12px}
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+  .card{background:var(--card);border-radius:12px;padding:16px;box-shadow:0 4px 16px -2px rgba(40,31,26,.05)}
+  .kpi .label{color:var(--ink2);font-size:12px;font-weight:600}
+  .kpi .value{font-size:32px;font-weight:700;color:var(--brand);line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
+  .kpi .note{color:var(--ink3);font-size:12px;margin-top:2px}
+  .two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr));margin-top:12px}
+  h2{font-size:15px;margin:0 0 12px;color:var(--brand)}
+  /* Embudo */
+  .funnel-row{display:grid;grid-template-columns:170px 1fr 92px;gap:10px;align-items:center;margin:8px 0}
+  .funnel-row .name{color:var(--ink2);font-size:13px}
+  .track{background:var(--soft);border-radius:4px;height:22px;position:relative}
+  .fill{background:var(--bar);height:100%;border-radius:0 4px 4px 0;min-width:2px;transition:background .15s}
+  .funnel-row:hover .fill{background:var(--bar-hover)}
+  .funnel-row .num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+  .funnel-row .pct{display:block;color:var(--ink3);font-weight:400;font-size:11px}
+  /* Columnas diarias */
+  .chart{position:relative;height:170px;display:flex;align-items:flex-end;gap:2px;border-bottom:1px solid var(--line);padding-top:8px}
+  .col{flex:1;display:flex;align-items:flex-end;height:100%;cursor:default}
+  .col i{display:block;width:100%;background:var(--bar);border-radius:4px 4px 0 0;min-height:0}
+  .col:hover i{background:var(--bar-hover)}
+  .chart.alt .col i{background:var(--accent)}
+  .chart.alt .col:hover i{background:#5c3d2c}
+  .axis{display:flex;justify-content:space-between;color:var(--ink3);font-size:11px;margin-top:4px}
+  .ymax{position:absolute;top:0;left:0;color:var(--ink3);font-size:11px;background:var(--card);padding-right:4px}
+  .tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;padding:6px 10px;border-radius:8px;font-size:12px;display:none;z-index:9;white-space:nowrap}
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--soft);font-size:13px}
+  th{color:var(--ink3);font-weight:600;font-size:12px}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+  .msg{padding:14px 16px;border-radius:12px;background:var(--accent-soft);color:#3b2416;margin-bottom:12px}
+  .msg.ok{background:var(--brand-soft);color:#002114}
+  .hidden{display:none!important}
+  details summary{cursor:pointer;color:var(--brand);font-weight:600;margin-top:10px}
+  .tbl-scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>📊 Estadísticas · CaniBiome BioBites</h1>
+      <div class="sub" id="updated">Ingresa la clave del panel para ver los datos.</div>
+    </div>
+    <form class="controls" id="login">
+      <input type="password" id="clave" placeholder="Clave del panel" autocomplete="current-password" aria-label="Clave del panel"/>
+      <select id="dias" aria-label="Rango de días">
+        <option value="7">Últimos 7 días</option>
+        <option value="14">Últimos 14 días</option>
+        <option value="30" selected>Últimos 30 días</option>
+        <option value="90">Últimos 90 días</option>
+      </select>
+      <button type="submit">Ver datos</button>
+      <button type="button" class="ghost hidden" id="logout">Salir</button>
+    </form>
+  </header>
+
+  <div class="msg hidden" id="msg"></div>
+
+  <div id="dash" class="hidden">
+    <div class="grid kpis">
+      <div class="card kpi"><div class="label">Personas que entraron</div><div class="value" id="k-vis">–</div><div class="note" id="k-vis-n"></div></div>
+      <div class="card kpi"><div class="label">Vieron el producto</div><div class="value" id="k-prod">–</div><div class="note" id="k-prod-n"></div></div>
+      <div class="card kpi"><div class="label">Clic en “Me interesa”</div><div class="value" id="k-int">–</div><div class="note" id="k-int-n"></div></div>
+      <div class="card kpi"><div class="label">Registros</div><div class="value" id="k-reg">–</div><div class="note" id="k-reg-n"></div></div>
+    </div>
+
+    <div class="grid two">
+      <div class="card">
+        <h2>Embudo de conversión (personas únicas)</h2>
+        <div id="funnel"></div>
+        <div class="sub" style="margin-top:8px">El % es respecto a quienes entraron a la web. Totales históricos.</div>
+      </div>
+      <div class="card">
+        <h2>Visitantes por día</h2>
+        <div class="chart" id="chart-vis"></div>
+        <div class="axis" id="axis-vis"></div>
+        <h2 style="margin-top:18px">Registros por día</h2>
+        <div class="chart alt" id="chart-reg"></div>
+        <div class="axis" id="axis-reg"></div>
+        <details><summary>Ver como tabla</summary><div class="tbl-scroll"><table id="t-dias"></table></div></details>
+      </div>
+    </div>
+
+    <div class="grid two">
+      <div class="card"><h2>¿De dónde vienen?</h2><div class="tbl-scroll"><table id="t-fuente"></table></div>
+        <div class="sub" style="margin-top:8px">Tip: comparte enlaces como <code>…/?src=instagram</code> o <code>?src=qr-clinica</code> para saber qué canal funciona.</div></div>
+      <div class="card"><h2>Clics e interacciones</h2><div class="tbl-scroll"><table id="t-eventos"></table></div></div>
+    </div>
+
+    <div class="grid two">
+      <div class="card"><h2>Vistas por pantalla</h2><div class="tbl-scroll"><table id="t-paginas"></table></div></div>
+      <div class="card"><h2>Dispositivo</h2><div class="tbl-scroll"><table id="t-disp"></table></div></div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h2>Últimos registros</h2>
+      <div class="tbl-scroll"><table id="t-reg"></table></div>
+      <div class="sub" style="margin-top:8px">Los correos se muestran ocultos. La lista completa está en tu Google Sheet (hoja “Registros”).</div>
+    </div>
+  </div>
+</div>
+<div class="tip" id="tip"></div>
+
+<script>
+(function () {
+  var CFG = window.CANIBIOME_CONFIG || {};
+  var $ = function (id) { return document.getElementById(id); };
+  var NOMBRES = {
+    click_ver_detalles: 'Clic “Ver detalles de la solución”', click_menu: 'Clic en menú inferior',
+    click_ficha_tecnica: 'Abrió ficha técnica', uso_calculadora: 'Usó calculadora de porción',
+    abrir_guia_vet: 'Abrió guía veterinaria', click_me_interesa: 'Clic “Me interesa”',
+    inicio_formulario: 'Empezó el formulario', registro: 'Envió el registro'
+  };
+  var fmt = function (n) { return Number(n || 0).toLocaleString('es-EC'); };
+  var pct = function (a, b) { return b ? (100 * a / b).toFixed(1).replace('.', ',') + '%' : '–'; };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  function msg(text, ok) { var m = $('msg'); m.textContent = text; m.className = 'msg' + (ok ? ' ok' : ''); }
+
+  try { $('clave').value = localStorage.getItem('cb_clave') || ''; } catch (e) {}
+
+  if (!CFG.APPS_SCRIPT_URL) msg('Falta configurar APPS_SCRIPT_URL en config.js. Sigue los pasos del README.');
+  else if ($('clave').value) load();
+
+  $('login').addEventListener('submit', function (e) { e.preventDefault(); load(); });
+  $('dias').addEventListener('change', function () { if ($('clave').value) load(); });
+  $('logout').addEventListener('click', function () {
+    try { localStorage.removeItem('cb_clave'); } catch (e) {}
+    $('clave').value = ''; $('dash').classList.add('hidden'); $('logout').classList.add('hidden');
+  });
+
+  function load() {
+    if (!CFG.APPS_SCRIPT_URL) return;
+    var clave = $('clave').value.trim();
+    if (!clave) return msg('Escribe la clave del panel.');
+    msg('Cargando datos…', true);
+    var url = CFG.APPS_SCRIPT_URL + '?clave=' + encodeURIComponent(clave) + '&dias=' + $('dias').value + '&t=' + Date.now();
+    fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d.ok) { msg(d.error || 'No se pudieron leer los datos.'); return; }
+      try { localStorage.setItem('cb_clave', clave); } catch (e) {}
+      $('msg').classList.add('hidden');
+      $('logout').classList.remove('hidden');
+      render(d);
+    }).catch(function () {
+      msg('No se pudo conectar con el Apps Script. Revisa la URL en config.js y que esté implementado con acceso “Cualquier persona”.');
+    });
+  }
+
+  function render(d) {
+    var t = d.totales;
+    $('updated').textContent = 'Actualizado: ' + d.actualizado + ' (hora de Ecuador)';
+    $('k-vis').textContent = fmt(t.visitantes_unicos);
+    $('k-vis-n').textContent = fmt(t.sesiones) + ' sesiones · ' + fmt(t.vistas_totales) + ' vistas';
+    $('k-prod').textContent = fmt(t.vieron_producto);
+    $('k-prod-n').textContent = pct(t.vieron_producto, t.visitantes_unicos) + ' de los visitantes · ' + fmt(t.clics_ver_detalles) + ' clics en “Ver detalles”';
+    $('k-int').textContent = fmt(t.personas_me_interesa);
+    $('k-int-n').textContent = fmt(t.clics_me_interesa) + ' clics en total';
+    $('k-reg').textContent = fmt(t.registros);
+    $('k-reg-n').textContent = pct(t.registros, t.visitantes_unicos) + ' de conversión · ' + fmt(t.uso_regular_si) + ' lo darían regularmente';
+
+    var top = (d.embudo[0] && d.embudo[0].personas) || 0;
+    $('funnel').innerHTML = d.embudo.map(function (s) {
+      var w = top ? Math.max(100 * s.personas / top, s.personas ? 1 : 0) : 0;
+      return '<div class="funnel-row" title="' + esc(s.paso) + ': ' + s.personas + ' personas">' +
+        '<span class="name">' + esc(s.paso) + '</span>' +
+        '<div class="track"><div class="fill" style="width:' + w + '%"></div></div>' +
+        '<span class="num">' + fmt(s.personas) + '<span class="pct">' + pct(s.personas, top) + '</span></span></div>';
+    }).join('');
+
+    cols('chart-vis', 'axis-vis', d.serie_diaria, 'visitantes', 'visitantes');
+    cols('chart-reg', 'axis-reg', d.serie_diaria, 'registros', 'registros');
+
+    table('t-dias', ['Día', 'Visitantes', 'Vieron producto', 'Registros'],
+      d.serie_diaria.slice().reverse().map(function (r) { return [r.dia, r.visitantes, r.vieron_producto, r.registros]; }));
+    table('t-fuente', ['Fuente', 'Personas', 'Registros', 'Conversión'],
+      d.por_fuente.map(function (r) { return [r.fuente, r.personas, r.registros, pct(r.registros, r.personas)]; }));
+    table('t-eventos', ['Interacción', 'Veces', 'Personas'],
+      d.por_evento.map(function (r) { return [NOMBRES[r.evento] || r.evento, r.veces, r.personas]; }));
+    table('t-paginas', ['Pantalla', 'Vistas', 'Personas'],
+      d.por_pagina.map(function (r) { return [r.pagina, r.vistas, r.personas]; }));
+    table('t-disp', ['Dispositivo', 'Personas'],
+      d.por_dispositivo.map(function (r) { return [r.dispositivo, r.personas]; }));
+    table('t-reg', ['Fecha', 'Dueño', 'Perro', 'Correo', 'Fuente', 'Uso regular'],
+      d.ultimos_registros.map(function (r) { return [r.fecha, r.nombre, r.perro, r.email, r.fuente, r.uso_regular]; }), true);
+
+    $('dash').classList.remove('hidden');
+  }
+
+  function table(id, head, rows, allText) {
+    var isNum = function (v) { return !allText && typeof v === 'number'; };
+    $(id).innerHTML = '<thead><tr>' + head.map(function (h, i) { return '<th' + (i && !allText ? ' class="n"' : '') + '>' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      (rows.length ? rows.map(function (r) {
+        return '<tr>' + r.map(function (v, i) { return '<td' + (i && !allText ? ' class="n"' : '') + '>' + esc(isNum(v) ? fmt(v) : v) + '</td>'; }).join('') + '</tr>';
+      }).join('') : '<tr><td colspan="' + head.length + '" style="color:#717973">Aún no hay datos</td></tr>') + '</tbody>';
+  }
+
+  var tip = $('tip');
+  function cols(id, axisId, serie, key, unidad) {
+    var max = Math.max.apply(null, serie.map(function (s) { return s[key]; }).concat([1]));
+    var el = $(id);
+    el.innerHTML = '<span class="ymax">' + fmt(max) + '</span>' + serie.map(function (s) {
+      var h = s[key] ? Math.max(100 * s[key] / max, 2) : 0;
+      return '<div class="col" data-tip="' + esc(s.dia + ' · ' + s[key] + ' ' + unidad) + '"><i style="height:' + h + '%"></i></div>';
+    }).join('');
+    $(axisId).innerHTML = '<span>' + esc(serie[0].dia) + '</span><span>' + esc(serie[serie.length - 1].dia) + '</span>';
+    el.querySelectorAll('.col').forEach(function (c) {
+      c.addEventListener('mousemove', function (e) { tip.textContent = c.getAttribute('data-tip'); tip.style.display = 'block'; tip.style.left = (e.clientX + 12) + 'px'; tip.style.top = (e.clientY - 30) + 'px'; });
+      c.addEventListener('mouseleave', function () { tip.style.display = 'none'; });
+      c.addEventListener('click', function (e) { tip.textContent = c.getAttribute('data-tip'); tip.style.display = 'block'; tip.style.left = Math.min(e.clientX, innerWidth - 160) + 'px'; tip.style.top = (e.clientY - 34) + 'px'; });
+    });
+  }
+})();
+</script>
+</body>
+</html>

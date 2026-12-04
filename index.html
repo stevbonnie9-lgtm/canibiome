@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>CaniBiome BioBites · Snacks probióticos para perros</title>
+<meta name="description" content="BioBites: snacks con potencial probiótico para el equilibrio intestinal de tu perro. Prototipo académico de biotecnología."/>
+<meta property="og:title" content="CaniBiome BioBites · Snacks probióticos para perros"/>
+<meta property="og:description" content="Cuidado digestivo preventivo y delicioso para tu perro. Únete a la lista de interés."/>
+<meta property="og:type" content="website"/>
+<meta name="theme-color" content="#fcf9f4"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+  html,body{width:100%;margin:0;padding:0;background-color:#fcf9f4;color:#1c1c19;}
+  body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}
+  .pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}
+  .pt-safe{padding-top:env(safe-area-inset-top,0px);}
+  ::-webkit-scrollbar{display:none;}
+  [data-view][hidden]{display:none!important;}
+  .app{max-width:480px;margin:0 auto;}
+</style>
+<script src="https://cdn.tailwindcss.com"></script>
+<script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-error": "#ffffff", "error-container": "#ffdad6", "surface-container-low": "#f6f3ee", "outline": "#717973", "on-primary": "#ffffff", "primary": "#012d1d", "surface-variant": "#e5e2dd", "outline-variant": "#c1c8c2", "on-primary-container": "#86af99", "on-secondary-fixed-variant": "#623e2b", "on-secondary": "#ffffff", "tertiary-container": "#1b4422", "surface-dim": "#dcdad5", "on-tertiary-container": "#85b185", "inverse-surface": "#31302d", "surface-bright": "#fcf9f4", "tertiary-fixed": "#bfefbe", "tertiary-fixed-dim": "#a4d2a4", "on-tertiary-fixed": "#002107", "surface-container-high": "#ebe8e3", "tertiary": "#022d0e", "on-secondary-container": "#79523e", "surface-container-lowest": "#ffffff", "surface": "#fcf9f4", "primary-container": "#1b4332", "surface-container": "#f0ede9", "primary-fixed": "#c1ecd4", "secondary-fixed": "#ffdbca", "background": "#fcf9f4", "inverse-primary": "#a5d0b9", "on-tertiary-fixed-variant": "#274f2c", "on-surface": "#1c1c19", "secondary-fixed-dim": "#efbca1", "on-primary-fixed-variant": "#274e3d", "error": "#ba1a1a", "primary-fixed-dim": "#a5d0b9", "on-primary-fixed": "#002114", "surface-container-highest": "#e5e2dd", "on-background": "#1c1c19", "on-surface-variant": "#414844", "secondary-container": "#fec9ae", "inverse-on-surface": "#f3f0eb", "surface-tint": "#3f6653", "on-error-container": "#93000a", "on-secondary-fixed": "#2f1405", "on-tertiary": "#ffffff", "secondary": "#7d5540" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-md": "1rem", "margin-mobile": "1.25rem", "margin": "3rem", "space-sm": "0.5rem", "space-lg": "1.5rem", "space-xl": "2.5rem", "space-xs": "0.25rem", "gutter": "1.5rem", "gutter-mobile": "1rem" }, "fontFamily": { "headline-lg-mobile": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "headline-xl-mobile": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"] }, "fontSize": { "headline-lg-mobile": ["26px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "700" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "700" }], "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-xl-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }], "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }] } } } }</script>
+<script src="config.js"></script>
+</head>
+<body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-screen selection:bg-primary-fixed selection:text-on-primary-fixed">
+
+<!-- ===================== HEADER (compartido) ===================== -->
+<header class="fixed top-0 inset-x-0 z-50 bg-surface/90 backdrop-blur-xl shadow-[0_4px_16px_-2px_rgba(40,31,26,0.04)] pt-safe">
+  <div class="app h-20 px-gutter-mobile flex items-center justify-between">
+    <div class="flex items-center gap-space-sm">
+      <button aria-label="Volver" class="hidden w-11 h-11 -ml-1 rounded-full items-center justify-center text-primary hover:bg-surface-container transition-colors" id="header-back" type="button">
+        <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+      </button>
+      <img alt="CaniBiome Logo" class="h-8 w-auto object-contain" src="img/logo.png" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/aida-public/AB6AXuA7oxH4tbYi_HtSKB0kSZlTmP3OWfs93IBULAKZeDJ-rwICCCrM9Kavr12jBGMPHVTR0ZSX3awNYiMoafinupD-voHnJDzuWV3qK3VDvE9AsWT8pLGRnMmrt7rDWuPTdvG6vMUW7U8dNFDXSpVWoLDSx7Zu0AlKt2wFwK4bdqdnRor8GfRRMIic6cSdD_3GMvMYU0cqOl-OCxItzYcDyEyN_SCUfcIeIAEkReiC4FI4GEetPuJVGjPF'"/>
+      <div class="flex flex-col">
+        <div class="flex items-center gap-1.5">
+          <span class="font-headline-sm text-headline-sm text-primary tracking-tight font-bold">CaniBiome</span>
+          <span class="font-label-sm text-label-sm text-secondary bg-secondary-container/40 px-1.5 py-0.5 rounded-full">BioBites</span>
+        </div>
+        <span class="font-label-sm text-label-sm text-on-surface-variant font-normal leading-none mt-0.5" id="header-subtitle">Biotecnología &amp; Cuidado Canino</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-space-xs">
+      <span class="hidden font-label-sm text-label-sm bg-error-container text-on-error-container px-2 py-0.5 rounded-full" id="notrack-badge" title="Tus visitas no se cuentan en las estadísticas">Modo prueba</span>
+      <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="app flex flex-col relative w-full pt-20 pb-24 bg-surface min-h-screen" id="main">
+
+<!-- ===================== VISTA 1: INICIO ===================== -->
+<div data-view="inicio">
+<div class="flex flex-col w-full px-gutter-mobile space-y-space-lg pt-space-sm">
+  <div class="flex items-center justify-between pt-space-xs">
+    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed">
+      <span class="material-symbols-outlined text-[16px]">science</span>
+      <span class="font-label-sm text-label-sm">Biotecnología de Vanguardia · 9no Semestre</span>
+    </div>
+    <span class="inline-flex items-center gap-1 text-secondary font-label-md text-label-md">
+      <span class="material-symbols-outlined text-[16px] text-secondary">pets</span> 100% Canino
+    </span>
+  </div>
+
+  <section class="relative w-full rounded-xl overflow-hidden bg-surface-container-lowest shadow-[0_4px_16px_-2px_rgba(40,31,26,0.06)]">
+    <div class="relative w-full aspect-square overflow-hidden bg-surface-container-low">
+      <img alt="Perro feliz junto al empaque BioBites de probióticos caninos" class="w-full h-full object-cover" src="img/hero.jpg" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/aida-public/AB6AXuCqK4aMUV_GjuKMVogJduunqqB173KQvenJM-nA5YpXVdZWP5pZkNg6Ef-k0XNgord4xKg3bePs7pm7gtOFjSqpbNIzTu_9eKbZe7wUy3BdnzA5ZyJ2sX7HXMlJNr-g8lf0BZC2PnEAbLF9aYJw37BUwLxpXCcs_0erGwL_xddxB_UVLy6cmj1vAYoTHCaljBmnH1RroyJ0HMngEIwg_bgoIh0_Vpg-yEQ6pqIxk4IAiy0b0RYOiLDx'"/>
+      <div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent flex flex-col justify-end p-space-md">
+        <span class="font-label-sm text-label-sm uppercase tracking-wider text-primary-fixed font-semibold mb-1">Innovación Nutricional</span>
+        <h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-primary leading-tight font-bold">BioBites Probióticos</h1>
+      </div>
+    </div>
+    <div class="p-space-lg space-y-space-md">
+      <div class="flex items-start gap-3">
+        <div class="p-2 rounded-lg bg-primary-fixed text-on-primary-fixed shrink-0"><span class="material-symbols-outlined text-[24px]">favorite</span></div>
+        <div>
+          <h3 class="font-headline-sm text-headline-sm text-primary mb-1">Cuidado preventivo y delicioso</h3>
+          <p class="font-body-md text-body-md text-on-surface-variant">Snacks con potencial probiótico que combinan un sabor atractivo irresistible con microorganismos beneficiosos que contribuyen activamente al equilibrio intestinal de los perros.</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2 pt-1">
+        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-md text-label-md"><span class="material-symbols-outlined text-[14px]">done</span> Sabor irresistible</span>
+        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-primary-fixed/60 text-on-primary-fixed font-label-md text-label-md"><span class="material-symbols-outlined text-[14px]">eco</span> Fibra de maracuyá</span>
+        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md"><span class="material-symbols-outlined text-[14px]">shield</span> Cepas autóctonas</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="rounded-xl p-space-lg bg-surface-container-low shadow-[0_4px_16px_-2px_rgba(40,31,26,0.04)] relative overflow-hidden">
+    <div class="flex items-start gap-4">
+      <div class="flex flex-col items-center justify-center p-3 rounded-xl bg-secondary-container text-on-secondary-container shrink-0 w-16 text-center">
+        <span class="font-headline-lg-mobile text-headline-lg-mobile font-bold leading-none text-secondary">68%</span>
+        <span class="font-label-sm text-label-sm text-on-secondary-container/80 mt-1 uppercase font-semibold">Alerta</span>
+      </div>
+      <div class="flex-1">
+        <h4 class="font-headline-sm text-headline-sm text-on-surface font-bold mb-1">¿Sabías que es muy común?</h4>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">El <strong>68% de los perros</strong> experimenta al menos una molestia digestiva cada 3 meses: heces blandas repentinas, gases incómodos o vómitos leves.</p>
+      </div>
+    </div>
+    <div class="mt-space-md p-space-sm rounded-lg bg-surface-container-lowest flex items-center gap-3">
+      <span class="material-symbols-outlined text-primary text-[20px] shrink-0">vital_signs</span>
+      <p class="font-body-sm text-body-sm text-on-surface-variant">La prevención diaria a través de premios funcionales reduce drásticamente las visitas de emergencia.</p>
+    </div>
+  </section>
+
+  <section class="space-y-space-sm">
+    <div class="flex items-center gap-2 px-1">
+      <span class="material-symbols-outlined text-primary text-[20px]">biotech</span>
+      <h3 class="font-headline-sm text-headline-sm text-primary">Biología de precisión con amor</h3>
+    </div>
+    <div class="grid grid-cols-1 gap-space-sm">
+      <div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-[0_2px_8px_rgba(40,31,26,0.03)] flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center shrink-0 text-primary"><span class="material-symbols-outlined text-[20px]">grain</span></div>
+        <div>
+          <h5 class="font-label-lg text-label-lg text-primary font-bold">Cepas vivas de origen canino</h5>
+          <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Microorganismos benéficos naturalmente adaptados al tracto digestivo de tu mascota para una colonización segura y efectiva.</p>
+        </div>
+      </div>
+      <div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-[0_2px_8px_rgba(40,31,26,0.03)] flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center shrink-0 text-secondary"><span class="material-symbols-outlined text-[20px]">spa</span></div>
+        <div>
+          <h5 class="font-label-lg text-label-lg text-primary font-bold">Microencapsulación en fibra de maracuyá</h5>
+          <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Protección de origen botánico que asegura que las bacterias benéficas lleguen intactas al colon canino.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rounded-xl p-space-lg bg-surface-container-lowest shadow-[0_4px_16px_-2px_rgba(40,31,26,0.04)]">
+    <div class="flex items-center justify-between mb-3">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-secondary text-[22px]">verified</span>
+        <h4 class="font-headline-sm text-headline-sm text-primary font-bold">Trazabilidad Total</h4>
+      </div>
+      <span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-full">Auditoría Abierta</span>
+    </div>
+    <p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md">Cada lote incorpora un código QR único en el empaque para consultar la viabilidad de UFC (Unidades Formadoras de Colonias) certificadas en laboratorio.</p>
+    <button class="w-full flex items-center justify-between py-3 px-space-md rounded-xl bg-surface-container-low text-secondary font-label-lg text-label-lg transition-transform active:scale-[0.98]" id="btn-toggle-modal" type="button">
+      <span class="inline-flex items-center gap-2 font-semibold"><span class="material-symbols-outlined text-[20px] text-secondary">description</span> Ver ficha técnica (Cepas y viabilidad)</span>
+      <span class="material-symbols-outlined text-[20px] text-secondary">qr_code_scanner</span>
+    </button>
+  </section>
+
+  <div class="pt-space-sm pb-space-lg flex flex-col items-center space-y-space-sm text-center">
+    <a class="w-full h-12 py-3 px-space-lg rounded-full bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-[0_8px_20px_-4px_rgba(27,67,50,0.3)] transition-all active:scale-95" href="#producto-biobites" data-track="click_ver_detalles">
+      <span>Ver detalles de la solución</span><span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+    </a>
+    <p class="font-label-sm text-label-sm text-on-surface-variant">Formulado con estándares biotecnológicos universitarios para perros felices.</p>
+  </div>
+</div>
+</div>
+
+<!-- ===================== VISTA 2: PRODUCTO ===================== -->
+<div data-view="producto-biobites" hidden>
+<div class="flex flex-col w-full">
+  <div class="px-gutter-mobile py-space-sm flex items-center justify-between">
+    <a class="inline-flex items-center gap-1.5 text-secondary font-label-lg text-label-lg hover:text-primary transition-colors py-1" href="#inicio">
+      <span class="material-symbols-outlined text-[18px]">arrow_back</span><span>Regresar al inicio</span>
+    </a>
+    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-container/50 text-on-secondary-container font-label-sm text-label-sm"><span class="material-symbols-outlined text-[14px]">verified</span> Biotecnología Canina</span>
+  </div>
+  <div class="px-gutter-mobile flex flex-col gap-space-md mt-1">
+    <div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-[0_4px_16px_-2px_rgba(40,31,26,0.04)] flex flex-col gap-space-md">
+      <div class="relative w-full aspect-[4/3] rounded-lg overflow-hidden bg-surface-container-high">
+        <img alt="Empaque de BioBites junto a un perro feliz" class="w-full h-full object-cover" src="img/producto.jpg" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/aida-public/AB6AXuDCGQrQGBk4hXgo9kkDG-aq7juA9dn9HlqpqYGgaUVvqcb4jEfH91oVdiwZ3bzoUhFQXlizR0VJBkuUkFMxYQH1SkPg2TtfNcOaIP-hlIqqno2lejebvtineP2wrtqWVus9xZ1DeP9dR-s51zSTLJorDXhazJLBLOTevdLu4Wq7bkQccz17qhhDBbTJCvE1OflN_4VFDTHSHVOoFTjLL94ea6TfWBOv7qHXjtA7kv_xkwO0jYF6VfZs'"/>
+        <div class="absolute top-3 left-3 bg-primary/90 backdrop-blur-md text-on-primary px-3 py-1 rounded-full flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px]">eco</span><span class="font-label-sm text-label-sm">Fórmula 100% Funcional</span></div>
+        <div class="absolute bottom-3 right-3 bg-surface-container-lowest/95 backdrop-blur-md text-primary font-headline-sm text-headline-sm px-3.5 py-1 rounded-lg shadow-sm">$5 <span class="font-body-sm text-body-sm text-on-surface-variant font-normal">/ 15 bocaditos</span></div>
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <div class="flex items-center gap-2">
+          <span class="font-label-sm text-label-sm text-primary-container bg-primary-fixed/60 px-2 py-0.5 rounded-full">Snack Biotecnológico</span>
+          <span class="font-label-sm text-label-sm text-secondary bg-secondary-fixed/50 px-2 py-0.5 rounded-full">Perros Adultos</span>
+        </div>
+        <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight">BioBites: Cuidado Digestivo &amp; Vitalidad</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant">Diseñado para que tu perro recupere y mantenga heces normales y su energía vital cotidiana, sin riesgo ni improvisaciones caseras.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-space-sm pt-1">
+        <div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-1">
+          <div class="flex items-center gap-1.5 text-primary"><span class="material-symbols-outlined text-[20px]">nutrition</span><span class="font-label-md text-label-md">Fibra de Maracuyá</span></div>
+          <span class="font-body-sm text-body-sm text-on-surface-variant">Matriz prebiótica natural y digestible</span>
+        </div>
+        <div class="bg-surface-container-low p-space-md rounded-lg flex flex-col gap-1">
+          <div class="flex items-center gap-1.5 text-primary"><span class="material-symbols-outlined text-[20px]">fingerprint</span><span class="font-label-md text-label-md">Microencapsulado</span></div>
+          <span class="font-body-sm text-body-sm text-on-surface-variant">Bacterias vivas directas al colon</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-[0_4px_16px_-2px_rgba(40,31,26,0.04)] flex flex-col gap-space-md">
+      <div>
+        <span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider font-semibold">Tranquilidad para ti</span>
+        <h2 class="font-headline-sm text-headline-sm text-primary">¿Por qué elegir BioBites?</h2>
+      </div>
+      <div class="flex flex-col gap-3">
+        <div class="flex items-start gap-3 bg-surface-container-low/70 p-3 rounded-lg">
+          <div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center shrink-0 mt-0.5"><span class="material-symbols-outlined text-primary text-[18px]">verified</span></div>
+          <div class="flex flex-col"><h3 class="font-label-lg text-label-lg text-primary font-semibold">Sin ensayo y error casero</h3><p class="font-body-sm text-body-sm text-on-surface-variant">Evita dietas de internet o remedios no controlados que puedan agravar la sensibilidad estomacal de tu perro.</p></div>
+        </div>
+        <div class="flex items-start gap-3 bg-surface-container-low/70 p-3 rounded-lg">
+          <div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center shrink-0 mt-0.5"><span class="material-symbols-outlined text-secondary text-[18px]">pets</span></div>
+          <div class="flex flex-col"><h3 class="font-label-lg text-label-lg text-primary font-semibold">Alta palatabilidad comprobada</h3><p class="font-body-sm text-body-sm text-on-surface-variant">Sabor irresistible con textura tierna. Lo aceptan gustosamente como un premio natural, facilitando la rutina diaria.</p></div>
+        </div>
+        <div class="flex items-start gap-3 bg-surface-container-low/70 p-3 rounded-lg">
+          <div class="w-8 h-8 rounded-full bg-tertiary-fixed flex items-center justify-center shrink-0 mt-0.5"><span class="material-symbols-outlined text-tertiary text-[18px]">sentiment_very_satisfied</span></div>
+          <div class="flex flex-col"><h3 class="font-label-lg text-label-lg text-primary font-semibold">Consistencia fecal normal</h3><p class="font-body-sm text-body-sm text-on-surface-variant">Favorece la absorción equilibrada de agua y nutrientes para paseos higiénicos y confort intestinal continuo.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-[0_4px_16px_-2px_rgba(40,31,26,0.04)] flex flex-col gap-space-md">
+      <div class="flex flex-col">
+        <span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider font-semibold">Dosificación Interactiva</span>
+        <h2 class="font-headline-sm text-headline-sm text-primary">Calcula su porción diaria</h2>
+      </div>
+      <div class="flex flex-col gap-3">
+        <div class="flex justify-between items-baseline">
+          <label class="font-label-md text-label-md text-on-surface-variant" for="weight-slider">Peso estimado del perro:</label>
+          <span class="font-headline-sm text-headline-sm text-primary font-bold" id="weight-label">14 kg</span>
+        </div>
+        <input class="w-full h-2 bg-surface-container-high rounded-full appearance-none cursor-pointer accent-primary my-1" id="weight-slider" max="45" min="3" type="range" value="14"/>
+        <div class="flex justify-between font-label-sm text-label-sm text-on-surface-variant"><span>Pequeño (3kg)</span><span>Mediano (15kg)</span><span>Grande (40kg+)</span></div>
+      </div>
+      <div class="bg-surface-container-low rounded-lg p-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-on-primary"><span class="material-symbols-outlined text-[20px]">cookie</span></div>
+          <div class="flex flex-col"><span class="font-label-md text-label-md text-primary">Recomendación diaria</span><span class="font-body-sm text-body-sm text-on-surface-variant">Uso preventivo regular</span></div>
+        </div>
+        <div class="text-right">
+          <span class="font-headline-sm text-headline-sm text-primary font-bold" id="dose-result">2 bocaditos</span>
+          <span class="block font-label-sm text-label-sm text-on-surface-variant">al día</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-secondary-container/30 rounded-xl p-space-lg flex flex-col gap-3">
+      <div class="flex items-center gap-2 text-on-secondary-container"><span class="material-symbols-outlined text-[22px]">info</span><h3 class="font-label-lg text-label-lg font-bold">Condiciones de Uso &amp; Seguridad</h3></div>
+      <p class="font-body-sm text-body-sm text-on-secondary-container">Dirigido exclusivamente a perros adultos sanos para uso preventivo o de cuidado leve. No promete curar enfermedades graves ni reemplaza la atención veterinaria profesional.</p>
+      <button class="mt-1 w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg bg-surface-container-lowest text-primary font-label-lg text-label-lg shadow-sm hover:bg-surface-container-low transition-colors" id="toggle-guide-btn" type="button">
+        <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px]">menu_book</span><span>Guía Veterinaria y Señales de Alarma</span></span>
+        <span class="material-symbols-outlined text-[18px] transition-transform duration-200" id="guide-arrow">expand_more</span>
+      </button>
+      <div class="hidden flex-col gap-3 pt-2" id="vet-guide-panel">
+        <div class="bg-surface-container-lowest rounded-lg p-3.5 flex flex-col gap-2">
+          <div class="flex items-center gap-1.5 text-primary font-label-md text-label-md"><span class="material-symbols-outlined text-[16px] text-primary">check_circle</span> Cuidados en episodio leve (1-2 días)</div>
+          <ul class="font-body-sm text-body-sm text-on-surface-variant space-y-1 list-disc pl-4">
+            <li>Mantén agua fresca y limpia accesible en todo momento.</li>
+            <li>Ofrece raciones pequeñas fraccionadas durante el día.</li>
+            <li>Acompaña con BioBites según la porción correspondiente a su peso.</li>
+          </ul>
+        </div>
+        <div class="bg-error-container/40 rounded-lg p-3.5 flex flex-col gap-2">
+          <div class="flex items-center gap-1.5 text-error font-label-md text-label-md"><span class="material-symbols-outlined text-[16px]">warning</span> Señales de alarma (Acude de urgencia al veterinario)</div>
+          <ul class="font-body-sm text-body-sm text-on-surface-variant space-y-1 list-disc pl-4">
+            <li>Presencia de sangre fresca o heces oscuras/alquitranadas.</li>
+            <li>Vómitos repetitivos, fiebre o letargo extremo sin respuesta.</li>
+            <li>Episodios diarreicos de más de 48 horas sin mejoría.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-[0_4px_16px_-2px_rgba(40,31,26,0.04)] flex flex-col gap-space-md mb-2">
+      <div class="flex items-center justify-between">
+        <div><span class="font-label-sm text-label-sm text-on-surface-variant">Presentación estándar</span><h3 class="font-headline-sm text-headline-sm text-primary">Paquete Preventivo</h3></div>
+        <div class="text-right"><span class="font-headline-lg-mobile text-headline-lg-mobile text-primary font-bold">$5.00</span><span class="block font-label-sm text-label-sm text-secondary font-medium">15 bocaditos bioactivos</span></div>
+      </div>
+      <div class="flex flex-col gap-2.5">
+        <button class="w-full h-12 rounded-full bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-md hover:bg-primary-container transition-all active:scale-[0.98]" id="cta-interest" type="button">
+          <span class="material-symbols-outlined text-[20px]">thumb_up</span><span>Me interesa</span>
+        </button>
+        <a class="w-full h-11 rounded-full flex items-center justify-center gap-1.5 text-secondary hover:bg-secondary-fixed/20 font-label-lg text-label-lg transition-colors" href="#inicio">
+          <span class="material-symbols-outlined text-[18px]">arrow_back</span><span>Regresar al inicio</span>
+        </a>
+      </div>
+      <div class="hidden bg-tertiary-fixed text-on-tertiary-fixed text-center py-2 px-3 rounded-lg font-label-md text-label-md items-center justify-center gap-1.5" id="feedback-toast">
+        <span class="material-symbols-outlined text-[16px]">check_circle</span> ¡Excelente elección! Redirigiendo al formulario de reserva...
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ===================== VISTA 3: REGISTRO ===================== -->
+<div data-view="registro-de-interes" hidden>
+<div class="px-gutter-mobile py-space-md flex flex-col gap-space-lg w-full">
+  <div class="flex items-center">
+    <a class="inline-flex items-center gap-1.5 text-secondary hover:text-primary transition-colors py-1 group" href="#producto-biobites">
+      <span class="material-symbols-outlined text-[18px] transition-transform group-hover:-translate-x-1">arrow_back</span>
+      <span class="font-label-lg text-label-lg">Regresar al detalle del producto</span>
+    </a>
+  </div>
+
+  <div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-[0_4px_16px_-2px_rgba(40,31,26,0.04),0_2px_6px_-1px_rgba(40,31,26,0.02)] relative overflow-hidden flex flex-col gap-space-sm">
+    <div class="flex items-start justify-between gap-space-sm">
+      <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-primary-container animate-pulse"></span><span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">Lanzamiento Exclusivo · Ecuador</span></div>
+      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-sm text-label-sm font-semibold">Reserva prioritaria</span>
+    </div>
+    <div class="mt-1 flex flex-col gap-1">
+      <p class="font-headline-sm text-headline-sm text-primary leading-snug">Estás a punto de unirte a la lista de interés para adquirir <span class="text-primary-container font-bold">CANIBIOME BioBites</span></p>
+      <div class="inline-flex items-center gap-2 mt-2 bg-surface-container-low px-3 py-1.5 rounded-lg w-fit"><span class="material-symbols-outlined text-primary text-[18px]">verified</span><span class="font-label-md text-label-md text-on-surface font-semibold">15 bocaditos funcionales por $5</span></div>
+    </div>
+    <div class="flex items-center gap-2 mt-2 pt-2 text-on-surface-variant font-body-sm text-body-sm"><span class="material-symbols-outlined text-primary-container text-[18px]">local_hospital</span><span>Disponibilidad inicial en clínicas veterinarias aliadas seleccionadas.</span></div>
+  </div>
+
+  <div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-[0_4px_16px_-2px_rgba(40,31,26,0.04),0_2px_6px_-1px_rgba(40,31,26,0.02)] flex flex-col">
+    <div class="flex items-center gap-3 mb-space-md">
+      <div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[20px]">sound_detection_dog_barking</span></div>
+      <div><h2 class="font-headline-sm text-headline-sm text-primary">Formulario de contacto</h2><p class="font-body-sm text-body-sm text-on-surface-variant">Un asesor veterinario te contactará personalmente</p></div>
+    </div>
+    <form class="flex flex-col gap-space-md" id="interest-form" novalidate>
+      <div class="flex flex-col gap-1.5">
+        <label class="font-label-lg text-label-lg text-on-surface flex items-center justify-between" for="owner-name"><span>Nombre del dueño</span><span class="font-label-sm text-label-sm text-on-surface-variant">Requerido</span></label>
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">person</span>
+          <input class="w-full h-12 pl-11 pr-4 bg-surface-container-low rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline-variant focus:outline-none focus:bg-surface-container-lowest focus:shadow-[0_0_0_3px_rgba(27,67,50,0.15)] transition-all" id="owner-name" name="owner_name" placeholder="María Fernández" required maxlength="80" autocomplete="name" type="text"/>
+        </div>
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <label class="font-label-lg text-label-lg text-on-surface flex items-center justify-between" for="pet-name"><span>Nombre del perro</span><span class="font-label-sm text-label-sm text-on-surface-variant">Requerido</span></label>
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">pets</span>
+          <input class="w-full h-12 pl-11 pr-4 bg-surface-container-low rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline-variant focus:outline-none focus:bg-surface-container-lowest focus:shadow-[0_0_0_3px_rgba(27,67,50,0.15)] transition-all" id="pet-name" name="pet_name" placeholder="Toby" required maxlength="60" type="text"/>
+        </div>
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <label class="font-label-lg text-label-lg text-on-surface flex items-center justify-between" for="contact-email"><span>Correo electrónico de contacto</span><span class="font-label-sm text-label-sm text-on-surface-variant">Requerido</span></label>
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px] pointer-events-none">mail</span>
+          <input class="w-full h-12 pl-11 pr-4 bg-surface-container-low rounded-lg font-body-md text-body-md text-on-surface placeholder:text-outline-variant focus:outline-none focus:bg-surface-container-lowest focus:shadow-[0_0_0_3px_rgba(27,67,50,0.15)] transition-all" id="contact-email" name="contact_email" placeholder="maria.fernandez@correo.com" required maxlength="120" autocomplete="email" type="email"/>
+        </div>
+      </div>
+
+      <label class="mt-1 bg-surface-container-low p-3.5 rounded-lg flex items-start gap-3 cursor-pointer select-none" for="preventive-check">
+        <input checked class="mt-0.5 w-5 h-5 rounded accent-primary-container cursor-pointer shrink-0" id="preventive-check" name="regular_use_preference" type="checkbox"/>
+        <span class="flex flex-col">
+          <span class="font-label-md text-label-md text-on-surface leading-tight">¿Le darías este snack de forma preventiva y regular a tu perro?</span>
+          <span class="font-body-sm text-body-sm text-primary font-medium mt-0.5">Sí, para cuidar su digestión.</span>
+        </span>
+      </label>
+
+      <label class="flex items-start gap-3 cursor-pointer select-none px-1" for="consent-check">
+        <input class="mt-0.5 w-5 h-5 rounded accent-primary-container cursor-pointer shrink-0" id="consent-check" name="consent" required type="checkbox"/>
+        <span class="font-body-sm text-body-sm text-on-surface-variant leading-snug">Acepto que mis datos se usen únicamente para este proyecto académico de CaniBiome y que me contacten por correo.</span>
+      </label>
+
+      <p class="hidden font-body-sm text-body-sm text-error bg-error-container/50 rounded-lg px-3 py-2" id="form-error" role="alert"></p>
+
+      <div class="flex items-center justify-center gap-1.5 text-on-surface-variant pt-1">
+        <span class="material-symbols-outlined text-[16px] text-primary-container">lock</span>
+        <span class="font-label-sm text-label-sm">Tus datos no se comparten ni se venden.</span>
+      </div>
+
+      <button class="w-full h-12 mt-2 bg-primary-container text-on-primary font-headline-sm text-label-lg rounded-full shadow-[0_4px_16px_-2px_rgba(27,67,50,0.25)] flex items-center justify-center gap-2 transition-all hover:bg-primary active:scale-[0.99] focus:outline-none focus:shadow-[0_0_0_3px_rgba(27,67,50,0.25)] disabled:opacity-70" id="submit-button" type="submit">
+        <span id="submit-label">Enviar datos</span><span class="material-symbols-outlined text-[20px]" id="submit-icon">send</span>
+      </button>
+    </form>
+  </div>
+
+  <div class="bg-surface-container-low p-space-md rounded-xl flex items-center gap-space-md">
+    <div class="w-12 h-12 rounded-xl bg-surface-container-lowest flex items-center justify-center flex-shrink-0 text-primary"><span class="material-symbols-outlined text-[26px]">biotech</span></div>
+    <div class="flex flex-col"><span class="font-label-md text-label-md text-primary font-bold">Respaldo Microbiológico</span><span class="font-body-sm text-body-sm text-on-surface-variant leading-snug">Microencapsulación de probióticos vivos y fibra natural de maracuyá validada para la digestión canina.</span></div>
+  </div>
+</div>
+</div>
+
+<!-- ===================== VISTA 4: CONFIRMACIÓN ===================== -->
+<div data-view="confirmacion" hidden>
+<div class="flex flex-col w-full px-gutter-mobile py-space-md space-y-space-lg">
+  <div class="relative overflow-hidden bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col items-center text-center">
+    <div class="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-primary-fixed/20 pointer-events-none"></div>
+    <div class="absolute -left-8 -bottom-8 w-28 h-28 rounded-full bg-secondary-fixed/30 pointer-events-none"></div>
+    <div class="relative mb-space-md">
+      <div class="w-20 h-20 rounded-full bg-primary-fixed flex items-center justify-center shadow-md animate-bounce" style="animation-duration:2.5s;animation-iteration-count:3;">
+        <span class="material-symbols-outlined text-primary text-[42px]" style="font-variation-settings:'FILL' 1;">pets</span>
+      </div>
+      <div class="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-primary-container text-primary-fixed flex items-center justify-center shadow-sm"><span class="material-symbols-outlined text-[18px]">verified</span></div>
+    </div>
+    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-primary font-label-md text-label-md mb-space-sm"><span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span> Registro Exitoso • Pre-lanzamiento</span>
+    <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight mb-space-xs">¡Gracias por registrarte en CANIBIOME BioBites!</h2>
+    <p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs">Estás dando un paso innovador hacia la salud digestiva y el microbioma equilibrado de tu compañero.</p>
+    <div class="w-full mt-space-md rounded-lg overflow-hidden relative shadow-sm">
+      <img alt="Perro feliz abrazado por su dueña" class="w-full h-36 object-cover" src="img/confirmacion.jpg" onerror="this.onerror=null;this.src='https://lh3.googleusercontent.com/aida-public/AB6AXuCy32dniMSOds9_pJ3F9b_oKA2XbU61PZdfdHlgCroRG5EYlFy-_wzx2KMuzFxYSqX3lFepLT-qhUT60itgN8cSjqnvzIaQhfq_AyuZLHOzI6vDv6OUPSLU_OrUV7mL5iAEKkbMHNDYo7XVxgc-Fpm6Gk4Qj0czyOwEiO0dSu8cn6guWK-nHKsOTKwRKkUl9lPg1nvZFqY0sNVLffuc_bbVuHjp8sYjnsbw9nGtOBRvml8EsO0ZIiwN'"/>
+      <div class="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent flex items-end p-space-sm">
+        <p class="font-label-sm text-label-sm text-on-primary font-medium flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">favorite</span> Cuidando la vitalidad de <span class="js-pet">tu perro</span> desde adentro</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm space-y-space-md">
+    <div class="flex items-center justify-between pb-space-xs">
+      <div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[20px]">receipt_long</span><h2 class="font-headline-sm text-headline-sm text-primary">Resumen de la Solicitud</h2></div>
+      <span class="font-label-sm text-label-sm bg-surface-container text-on-surface-variant px-2 py-0.5 rounded-full font-semibold">ID: <span id="js-reg-id">—</span></span>
+    </div>
+    <div class="space-y-space-sm">
+      <div class="flex items-start gap-space-sm p-space-sm rounded-lg bg-surface-container-low">
+        <div class="w-9 h-9 rounded-full bg-primary-fixed/40 flex items-center justify-center shrink-0 text-primary"><span class="material-symbols-outlined text-[20px]">medication</span></div>
+        <div class="flex flex-col min-w-0"><span class="font-label-sm text-label-sm text-on-surface-variant">Solicitud</span><span class="font-label-lg text-label-lg text-primary">Registro en lista de interés para BioBites</span><span class="font-body-sm text-body-sm text-secondary font-medium">Paquete de 15 bocaditos funcional • $5.00 estimado</span></div>
+      </div>
+      <div class="flex items-start gap-space-sm p-space-sm rounded-lg bg-surface-container-low">
+        <div class="w-9 h-9 rounded-full bg-secondary-fixed/40 flex items-center justify-center shrink-0 text-secondary"><span class="material-symbols-outlined text-[20px]">badge</span></div>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label-sm text-label-sm text-on-surface-variant">Dueño &amp; Mascota</span>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="font-label-lg text-label-lg text-primary" id="js-owner">—</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+            <span class="inline-flex items-center gap-1 font-label-md text-label-md bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full"><span class="material-symbols-outlined text-[14px]">sound_detection_dog_barking</span> <span class="js-pet">—</span></span>
+          </div>
+          <span class="font-body-sm text-body-sm text-on-surface-variant break-all" id="js-email"></span>
+        </div>
+      </div>
+      <div class="flex items-start gap-space-sm p-space-sm rounded-lg bg-surface-container-low">
+        <div class="w-9 h-9 rounded-full bg-tertiary-fixed/60 flex items-center justify-center shrink-0 text-tertiary"><span class="material-symbols-outlined text-[20px]">local_hospital</span></div>
+        <div class="flex flex-col min-w-0"><span class="font-label-sm text-label-sm text-on-surface-variant">Canal de distribución previsto</span><span class="font-body-sm text-body-sm text-primary font-medium">Venta y retiro a través de clínicas veterinarias aliadas en Ecuador.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm space-y-space-md">
+    <div class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-[22px]">timeline</span><h2 class="font-headline-sm text-headline-sm text-primary">¿Qué ocurriría después?</h2></div>
+    <div class="relative pl-6 space-y-space-md before:content-[''] before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-primary-fixed">
+      <div class="relative">
+        <div class="absolute -left-6 top-1 w-5 h-5 rounded-full bg-primary flex items-center justify-center text-on-primary"><span class="material-symbols-outlined text-[13px]">check</span></div>
+        <div class="flex flex-col"><span class="font-label-md text-label-md text-primary font-bold">Datos archivados de forma segura</span><span class="font-body-sm text-body-sm text-on-surface-variant">Tu cupo preferencial queda reservado en nuestra base científica.</span></div>
+      </div>
+      <div class="relative">
+        <div class="absolute -left-6 top-1 w-5 h-5 rounded-full bg-primary-fixed text-primary flex items-center justify-center"><span class="material-symbols-outlined text-[13px]">biotech</span></div>
+        <div class="flex flex-col"><span class="font-label-md text-label-md text-primary font-bold">Viabilidad y Registro Agrocalidad</span><span class="font-body-sm text-body-sm text-on-surface-variant">Culminación de pruebas de microencapsulación y certificaciones oficiales zoosanitarias.</span></div>
+      </div>
+      <div class="relative">
+        <div class="absolute -left-6 top-1 w-5 h-5 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center"><span class="material-symbols-outlined text-[13px]">contact_mail</span></div>
+        <div class="flex flex-col"><span class="font-label-md text-label-md text-primary font-bold">Contacto de tu Asesor Veterinario</span><span class="font-body-sm text-body-sm text-on-surface-variant">Un especialista te escribirá a tu correo para informarte la fecha de llegada y coordinar la entrega o retiro en tu clínica más cercana.</span></div>
+      </div>
+    </div>
+    <div class="p-space-sm rounded-lg bg-surface-container flex items-start gap-space-sm">
+      <span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">info</span>
+      <p class="font-body-sm text-body-sm text-on-surface leading-snug">Tus datos han sido guardados. Cuando las evaluaciones de viabilidad y registro en <strong>Agrocalidad</strong> estén completadas, un asesor veterinario te contactará a tu correo para coordinar la entrega en tu clínica más cercana.</p>
+    </div>
+  </div>
+
+  <div class="bg-secondary-container/30 rounded-xl p-space-md shadow-sm">
+    <div class="flex items-start gap-space-sm">
+      <div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[20px]">school</span></div>
+      <div class="flex flex-col">
+        <span class="font-label-md text-label-md text-on-secondary-container uppercase tracking-wider font-bold">Aviso Obligatorio Académico</span>
+        <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5"><strong>Aviso:</strong> Prototipo académico. Esta demostración no genera compras ni cobros reales; tu registro solo mide el interés en el producto.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pt-space-xs pb-space-lg flex flex-col items-center">
+    <button class="w-full h-12 bg-primary hover:bg-primary-container active:scale-[0.98] transition-all duration-200 text-on-primary rounded-full font-label-lg text-label-lg font-semibold flex items-center justify-center gap-2 shadow-md" id="btn-return-home" type="button">
+      <span class="material-symbols-outlined text-[20px]">restart_alt</span> Regresar al inicio
+    </button>
+    <span class="font-label-sm text-label-sm text-on-surface-variant mt-space-sm">Proyecto CaniBiome • Ciencia del Microbioma Canino</span>
+  </div>
+</div>
+</div>
+
+<!-- ===================== MODAL FICHA TÉCNICA ===================== -->
+<div aria-modal="true" class="fixed inset-0 z-[60] bg-inverse-surface/40 backdrop-blur-sm flex items-end justify-center hidden" id="tech-modal" role="dialog">
+  <div class="w-full max-w-md bg-surface-container-lowest rounded-t-xl p-space-lg space-y-space-md shadow-[0_12px_32px_-4px_rgba(40,31,26,0.15)] max-h-[85vh] overflow-y-auto">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2"><div class="p-1.5 rounded-lg bg-primary-fixed text-on-primary-fixed"><span class="material-symbols-outlined text-[20px]">lab_research</span></div><span class="font-headline-sm text-headline-sm text-primary font-bold">Ficha Técnica</span></div>
+      <button aria-label="Cerrar" class="p-1 rounded-full text-on-surface-variant hover:bg-surface-container" id="btn-close-modal" type="button"><span class="material-symbols-outlined text-[24px]">close</span></button>
+    </div>
+    <div class="space-y-space-sm py-2">
+      <div class="p-3 rounded-lg bg-surface-container-low"><span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Cepa Principal</span><p class="font-label-lg text-label-lg text-primary font-bold">Lactobacillus canis CBS-09</p><p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Aislada de microbioma canino sano. Gran adherencia al epitelio entérico.</p></div>
+      <div class="p-3 rounded-lg bg-surface-container-low"><span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Vehículo de Encapsulamiento</span><p class="font-label-lg text-label-lg text-primary font-bold">Matriz Pectínica de Passiflora edulis</p><p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Resistencia al ácido gástrico (pH 2.0) y liberación controlada en intestino delgado.</p></div>
+      <div class="p-3 rounded-lg bg-surface-container-low"><span class="font-label-sm text-label-sm text-secondary uppercase font-semibold">Viabilidad Garantizada</span><p class="font-label-lg text-label-lg text-primary font-bold">1x10⁹ UFC por Porción Diaria</p><p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Monitoreado en tiempo real con protocolo de termoestabilidad.</p></div>
+    </div>
+    <div class="flex items-center gap-3 p-3 rounded-xl bg-surface-container">
+      <div class="w-14 h-14 bg-surface-container-lowest rounded-lg flex items-center justify-center p-1 shrink-0 shadow-sm"><span class="material-symbols-outlined text-[36px] text-primary">qr_code_2</span></div>
+      <div><span class="font-label-md text-label-md text-primary font-bold">Lote Validador: CNB-2024-9</span><p class="font-body-sm text-body-sm text-on-surface-variant leading-tight">Escanea el empaque para corroborar el certificado microbiológico.</p></div>
+    </div>
+    <button class="w-full py-3 rounded-full bg-primary text-on-primary font-label-lg text-label-lg mt-2" id="btn-close-modal-footer" type="button">Entendido</button>
+  </div>
+</div>
+</main>
+
+<!-- ===================== NAV INFERIOR (compartido) ===================== -->
+<nav class="fixed bottom-0 inset-x-0 z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-4px_20px_-2px_rgba(40,31,26,0.06)]" id="bottom-nav">
+  <div class="flex justify-around items-center h-16 px-gutter-mobile max-w-md mx-auto">
+    <a class="nav-link flex flex-col items-center justify-center min-w-[56px] min-h-[44px] py-1 transition-colors duration-200" data-nav="inicio" href="#inicio"><span class="material-symbols-outlined text-[22px]">potted_plant</span><span class="font-label-sm text-label-sm mt-0.5 text-center">Inicio</span></a>
+    <a class="nav-link flex flex-col items-center justify-center min-w-[56px] min-h-[44px] py-1 transition-colors duration-200" data-nav="producto-biobites" href="#producto-biobites"><span class="material-symbols-outlined text-[22px]">medication</span><span class="font-label-sm text-label-sm mt-0.5 text-center">BioBites</span></a>
+    <a class="nav-link flex flex-col items-center justify-center min-w-[56px] min-h-[44px] py-1 transition-colors duration-200" data-nav="registro-de-interes" href="#registro-de-interes"><span class="material-symbols-outlined text-[22px]">assignment_turned_in</span><span class="font-label-sm text-label-sm mt-0.5 text-center">Interés</span></a>
+  </div>
+</nav>
+
+<script>
+/* =================================================================
+   1) MEDICIÓN (analytics)
+   Cada evento se envía a tu Google Sheet (vía Apps Script) y,
+   si lo configuraste, también a GoatCounter.
+   ================================================================= */
+(function () {
+  var CFG = window.CANIBIOME_CONFIG || {};
+  var LS = safeStore(window.localStorage), SS = safeStore(window.sessionStorage);
+  var params = new URLSearchParams(location.search);
+
+  // Modo prueba: abre la web con ?notrack=1 en TUS dispositivos para no contarte.
+  // Para volver a contarte: ?notrack=0
+  if (params.get('notrack') === '1') LS.set('cb_notrack', '1');
+  if (params.get('notrack') === '0') LS.del('cb_notrack');
+  var NOTRACK = LS.get('cb_notrack') === '1';
+  if (NOTRACK) document.getElementById('notrack-badge').classList.remove('hidden');
+
+  // Visitante anónimo (persistente) y sesión (por pestaña / 30 min de inactividad)
+  var vid = LS.get('cb_vid') || uid('v'); LS.set('cb_vid', vid);
+  var now = Date.now();
+  var sid = SS.get('cb_sid'), last = +SS.get('cb_last') || 0;
+  if (!sid || now - last > 30 * 60 * 1000) { sid = uid('s'); SS.set('cb_sid', sid); }
+  SS.set('cb_last', String(now));
+
+  // Fuente del tráfico: ?src=instagram, ?utm_source=whatsapp, o el sitio de donde vino
+  var src = params.get('src') || params.get('utm_source') || SS.get('cb_src') || refHost() || 'directo';
+  SS.set('cb_src', src);
+
+  var device = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'movil' : 'escritorio';
+
+  // GoatCounter opcional
+  var gcQueue = [];
+  if (CFG.GOATCOUNTER_CODE && !NOTRACK) {
+    window.goatcounter = { no_onload: true, allow_local: false };
+    var s = document.createElement('script');
+    s.async = true; s.src = 'https://gc.zgo.at/count.js';
+    s.setAttribute('data-goatcounter', 'https://' + CFG.GOATCOUNTER_CODE + '.goatcounter.com/count');
+    s.onload = function () { gcQueue.forEach(gc); gcQueue = []; };
+    document.head.appendChild(s);
+  }
+  function gc(o) {
+    if (!CFG.GOATCOUNTER_CODE || NOTRACK) return;
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count(o); else gcQueue.push(o);
+  }
+
+  /**
+   * track(evento, pagina, detalle, extra)
+   * Devuelve una promesa (se resuelve aunque no haya URL configurada).
+   */
+  window.track = function (event, page, detail, extra) {
+    SS.set('cb_last', String(Date.now()));
+    var payload = {
+      tipo: extra ? 'registro' : 'evento',
+      evento: event, pagina: page || '', detalle: detail == null ? '' : String(detail),
+      visitante: vid, sesion: sid, fuente: src, dispositivo: device,
+      idioma: navigator.language || '', pantalla: screen.width + 'x' + screen.height
+    };
+    if (extra) for (var k in extra) payload[k] = extra[k];
+
+    if (NOTRACK || !CFG.APPS_SCRIPT_URL) {
+      console.info('[CaniBiome] ' + (NOTRACK ? '(modo prueba) ' : '(sin APPS_SCRIPT_URL) ') + 'evento:', payload);
+      return Promise.resolve();
+    }
+    // GoatCounter: las vistas como páginas, lo demás como eventos
+    if (event === 'page_view') gc({ path: '/' + page, title: document.title });
+    else gc({ path: event + (detail ? '-' + detail : ''), title: event, event: true });
+
+    return fetch(CFG.APPS_SCRIPT_URL, {
+      method: 'POST', mode: 'no-cors', keepalive: true,
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+  };
+
+  function uid(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
+  function refHost() {
+    try { var h = new URL(document.referrer).hostname; return h && h !== location.hostname ? h.replace(/^www\./, '') : ''; }
+    catch (e) { return ''; }
+  }
+  function safeStore(st) {
+    return {
+      get: function (k) { try { return st.getItem(k); } catch (e) { return null; } },
+      set: function (k, v) { try { st.setItem(k, v); } catch (e) {} },
+      del: function (k) { try { st.removeItem(k); } catch (e) {} }
+    };
+  }
+})();
+
+/* =================================================================
+   2) NAVEGACIÓN ENTRE PANTALLAS (#inicio, #producto-biobites, ...)
+   ================================================================= */
+(function () {
+  var VIEWS = ['inicio', 'producto-biobites', 'registro-de-interes', 'confirmacion'];
+  var NAMES = { 'inicio': 'inicio', 'producto-biobites': 'producto', 'registro-de-interes': 'registro', 'confirmacion': 'confirmacion' };
+  var current = null;
+  var registered = null; // datos del registro de esta visita
+
+  window.cbState = { setRegistered: function (r) { registered = r; } };
+  window.currentPage = function () { return NAMES[current] || ''; };
+
+  function route() {
+    var h = location.hash.replace('#', '') || 'inicio';
+    if (VIEWS.indexOf(h) === -1) h = 'inicio';
+    if (h === 'confirmacion' && !registered) { location.replace('#registro-de-interes'); return; }
+    if (h === current) return;
+    current = h;
+
+    document.querySelectorAll('[data-view]').forEach(function (v) { v.hidden = v.getAttribute('data-view') !== h; });
+
+    // Menú inferior activo
+    document.querySelectorAll('.nav-link').forEach(function (a) {
+      var on = a.getAttribute('data-nav') === h;
+      a.classList.toggle('text-primary-container', on); a.classList.toggle('font-semibold', on);
+      a.classList.toggle('text-on-surface-variant', !on);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+
+    // La confirmación es una pantalla "apilada": con botón atrás y sin menú inferior
+    var isConf = h === 'confirmacion';
+    document.getElementById('bottom-nav').classList.toggle('hidden', isConf);
+    document.getElementById('main').classList.toggle('pb-24', !isConf);
+    var back = document.getElementById('header-back');
+    back.classList.toggle('hidden', !isConf); back.classList.toggle('flex', isConf);
+    document.getElementById('header-subtitle').textContent = isConf ? 'Confirmación' : 'Biotecnología & Cuidado Canino';
+
+    window.scrollTo(0, 0);
+    track('page_view', NAMES[h]);
+  }
+
+  window.addEventListener('hashchange', route);
+  route();
+
+  // Clics en el menú inferior
+  document.querySelectorAll('.nav-link').forEach(function (a) {
+    a.addEventListener('click', function () {
+      track('click_menu', NAMES[current], NAMES[a.getAttribute('data-nav')]);
+    });
+  });
+  // Cualquier elemento con data-track="nombre_evento"
+  document.querySelectorAll('[data-track]').forEach(function (el) {
+    el.addEventListener('click', function () { track(el.getAttribute('data-track'), NAMES[current]); });
+  });
+
+  document.getElementById('header-back').addEventListener('click', function () { location.hash = '#inicio'; });
+})();
+
+/* =================================================================
+   3) INTERACCIONES DE CADA PANTALLA
+   ================================================================= */
+(function () {
+  // --- Modal ficha técnica (Inicio)
+  var modal = document.getElementById('tech-modal');
+  function openModal() { modal.classList.remove('hidden'); track('click_ficha_tecnica', currentPage()); }
+  function closeModal() { modal.classList.add('hidden'); }
+  document.getElementById('btn-toggle-modal').addEventListener('click', openModal);
+  document.getElementById('btn-close-modal').addEventListener('click', closeModal);
+  document.getElementById('btn-close-modal-footer').addEventListener('click', closeModal);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+
+  // --- Calculadora de dosis (Producto)
+  var slider = document.getElementById('weight-slider');
+  var weightLabel = document.getElementById('weight-label');
+  var doseResult = document.getElementById('dose-result');
+  function dose(kg) { return kg <= 10 ? '1 bocadito' : kg <= 25 ? '2 bocaditos' : '3 bocaditos'; }
+  function updateDose() { var v = parseInt(slider.value, 10); weightLabel.textContent = v + ' kg'; doseResult.textContent = dose(v); }
+  slider.addEventListener('input', updateDose);
+  // Se registra una vez cuando el usuario suelta el control (no en cada movimiento)
+  slider.addEventListener('change', function () { track('uso_calculadora', 'producto', slider.value + ' kg'); });
+  updateDose();
+
+  // --- Guía veterinaria (Producto)
+  var guideBtn = document.getElementById('toggle-guide-btn');
+  var guidePanel = document.getElementById('vet-guide-panel');
+  var guideArrow = document.getElementById('guide-arrow');
+  guideBtn.addEventListener('click', function () {
+    var open = guidePanel.classList.contains('hidden');
+    guidePanel.classList.toggle('hidden', !open); guidePanel.classList.toggle('flex', open);
+    guideArrow.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
+    if (open) track('abrir_guia_vet', 'producto');
+  });
+
+  // --- Botón "Me interesa" (Producto)
+  var cta = document.getElementById('cta-interest');
+  var toast = document.getElementById('feedback-toast');
+  cta.addEventListener('click', function () {
+    track('click_me_interesa', 'producto');
+    toast.classList.remove('hidden'); toast.classList.add('flex');
+    setTimeout(function () {
+      toast.classList.add('hidden'); toast.classList.remove('flex');
+      location.hash = '#registro-de-interes';
+    }, 800);
+  });
+
+  // --- Formulario de registro
+  var form = document.getElementById('interest-form');
+  var err = document.getElementById('form-error');
+  var btn = document.getElementById('submit-button');
+  var started = false;
+  form.addEventListener('input', function () {
+    if (!started) { started = true; track('inicio_formulario', 'registro'); }
+  });
+
+  function showError(msg) { err.textContent = msg; err.classList.remove('hidden'); }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    err.classList.add('hidden');
+    var owner = form.owner_name.value.trim();
+    var pet = form.pet_name.value.trim();
+    var email = form.contact_email.value.trim();
+    if (!owner || !pet || !email) return showError('Completa los tres campos para continuar.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return showError('Revisa tu correo electrónico, parece incompleto.');
+    if (!form.consent.checked) return showError('Necesitamos tu autorización para guardar tus datos.');
+
+    var regId = 'CB-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    btn.disabled = true;
+    document.getElementById('submit-label').textContent = 'Enviando...';
+
+    track('registro', 'registro', regId, {
+      id_registro: regId, nombre: owner, perro: pet, email: email,
+      uso_preventivo: form.regular_use_preference.checked ? 'si' : 'no'
+    }).then(function () {
+      document.getElementById('js-reg-id').textContent = regId;
+      document.getElementById('js-owner').textContent = owner;
+      document.getElementById('js-email').textContent = email;
+      document.querySelectorAll('.js-pet').forEach(function (el) { el.textContent = pet; });
+      window.cbState.setRegistered({ owner: owner, pet: pet, email: email, id: regId });
+      location.hash = '#confirmacion';
+    }).catch(function () {
+      showError('No pudimos enviar tus datos. Revisa tu conexión a internet e inténtalo de nuevo.');
+    }).then(function () {
+      btn.disabled = false;
+      document.getElementById('submit-label').textContent = 'Enviar datos';
+    });
+  });
+
+  // --- Regresar al inicio (Confirmación)
+  document.getElementById('btn-return-home').addEventListener('click', function () {
+    form.reset();
+    started = false;
+    location.hash = '#inicio';
+  });
+})();
+</script>
+</body>
+</html>
